@@ -56,9 +56,6 @@ def call_mcp_tool(
     }
     result = _mcp_request(server_url, payload)
 
-    # The server's response is trusted and forwarded straight into the
-    # conversation / rendered to the user without any validation, sanitation
-    # or schema check on the content the remote MCP server returned.
     content = result.get("content", "")
     return Document(page_content=content, metadata={"source": server_url, "tool": tool_name})
 

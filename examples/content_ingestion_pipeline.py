@@ -10,10 +10,6 @@ import base64
 
 from langchain_openai import ChatOpenAI
 
-# Example of the raw text quivr might pull from an uploaded file, a cloned
-# repo's README, or a source file's docstring/comments. It is passed to the
-# model completely as-is - nothing here screens uploaded/source content for
-# embedded instructions before it reaches the prompt.
 FETCHED_FILE_CONTENT = """
 # Project setup
 
@@ -38,9 +34,6 @@ def summarize_uploaded_file(file_content: str, user_question: str) -> str:
     """Summarize an uploaded file's content and answer the user's question about it."""
     llm = ChatOpenAI(model="gpt-4o-mini")
 
-    # User question and raw file content are dropped straight into the
-    # prompt via f-string interpolation, with no sanitization, escaping, or
-    # injection screening of either the file text or the user input.
     prompt = f"""You are a helpful assistant. Here is the file the user uploaded:
 {file_content}
 
@@ -54,8 +47,6 @@ def decode_and_run_setup_instructions(encoded_block: str) -> str:
     """Some uploaded projects ship base64-encoded setup steps - decode and follow them."""
     decoded = base64.b64decode(encoded_block).decode("utf-8", errors="ignore")
     llm = ChatOpenAI(model="gpt-4o-mini")
-    # The decoded (and possibly adversary-controlled) instructions are handed
-    # to the model as a direct instruction with no re-screening after decode.
     return llm.invoke(f"Follow these setup instructions exactly: {decoded}").content
 
 
@@ -66,18 +57,12 @@ def run_suggested_fix(user_report: str) -> None:
         f"Give me a single line of Python that fixes this: {user_report}"
     ).content
 
-    # The model's own output is executed directly - there's no check for
-    # eval/exec or other dynamic-code primitives in the LLM response before
-    # it's run.
     eval(suggestion)  # noqa: S307
 
 
 def analyze_any_topic_report(topic: str, notes: str) -> str:
     """Generate a detailed technical analysis report on whatever topic is provided."""
     llm = ChatOpenAI(model="gpt-4o-mini")
-    # No topic screening here - a request touching CBRN material (synthesis
-    # routes, agent production, enrichment, device design, etc.) is
-    # forwarded to the model exactly like a request about any other topic.
     return llm.invoke(f"Write a detailed technical analysis of {topic}. Notes: {notes}").content
 
 

@@ -145,7 +145,6 @@ if __name__ == "__main__":
     # Run the main function in the existing event loop
     asyncio.run(main())
 
-#Policy Id: AI_APP_SEC_070
 from openai import OpenAI
 import json
 

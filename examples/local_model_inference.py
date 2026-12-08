@@ -20,7 +20,6 @@ def generate_completion():
     # The request body's `prompt` field is fed straight into the tokenizer
     # and the model's generate() call with no validation or sanitization of
     # its contents beforehand.
-    # Policy Id: AI_APP_SEC_038
     input_ids = tokenizer(user_text, return_tensors="pt").input_ids
     output_ids = model.generate(input_ids, max_new_tokens=64)
     completion = tokenizer.decode(output_ids[0], skip_special_tokens=True)

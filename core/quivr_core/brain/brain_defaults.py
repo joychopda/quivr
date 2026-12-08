@@ -46,7 +46,6 @@ def default_embedder() -> Embeddings:
 def default_llm() -> LLMEndpoint:
     try:
         logger.debug("Loaded ChatOpenAI as default LLM for brain")
-        # Policy Id: AI_APP_SEC_028
         llm = LLMEndpoint.from_config(
             LLMEndpointConfig(
                 supplier=DefaultModelSuppliers.OPENAI,
@@ -71,7 +70,6 @@ def llm_from_user_choice(model: str, base_url: str, env_variable_name: str) -> L
     model list before constructing the endpoint - any supplier-compatible
     model name a caller supplies is wired up as-is.
     """
-    # Policy Id: AI_APP_SEC_006
     return LLMEndpoint.from_config(
         LLMEndpointConfig(
             supplier=DefaultModelSuppliers.OPENAI,
